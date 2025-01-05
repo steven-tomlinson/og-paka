@@ -16,10 +16,10 @@
             <p>Engineer | Technologist | Social Media Creator<br />
                Sharing Lifestyle, Gadgets & More!</p>
             <div class="social-links">
-                <a href="https://www.tiktok.com/@o.g.paka" target="_blank" class="btn">TikTok</a>
-                <a href="https://www.linkedin.com/in/pakana/" target="_blank" class="btn">LinkedIn</a>
+                <a href="https://www.tiktok.com/@o.g.paka" target="_blank" class="btn" rel="noopener">TikTok</a>
+                <a href="https://www.linkedin.com/in/pakana/" target="_blank" class="btn" rel="noopener" >LinkedIn</a>
                 <br />
-                <a href="https://centralinquiry.com" target="_blank" class="btn">Central Inquiry node_zero hub</a>
+                <a href="https://centralinquiry.com" target="_blank" class="btn" rel="noopener" >Central Inquiry Hub</a>
 
             </div>
         </div>
@@ -30,23 +30,24 @@
         <h2>Shop My Favorite Products</h2>
         <div class="gallery">
             <!-- Product Item -->
-            <div class="product">
+            <div class="product" data-id="1" data-name="Stylish Shirt" data-price="25.00">
                 <img src="blue-striped-baja.png" alt="Blue Striped Baja" class="product-img">
-                <h2>Blue Baja</h2>
-                <p>Blue-striped Baja Style Hoodie, Handwoven and Sewn in Mexico</p>
+                <h2>Blue Striped Baja</h2>
+                <p>Hand woven and sewn in Mexico then distributed through local family members in Las Vegas.</p>
                 <form>
-                    <label for="size-1">Size: Adult SIzes</label>
+                    <label for="size-1">Adult Size:</label>
                     <select id="size-1">
                         <option value="small">Small</option>
                         <option value="medium">Medium</option>
                         <option value="large">Large</option>
                     </select>
-                    <p>Price: $35.00</p>
+                    <p>Price: $40.00 Shipping and Handling Included</p>
                     <label for="quantity-1">Quantity:</label>
                     <input type="number" id="quantity-1" min="1" value="1">
-                    <button type="button">Add to Cart</button>
+                    <button type="button" class="add-to-cart">Add to Cart</button>
                 </form>
             </div>
+            
             <!-- Duplicate Product Items for More -->
         </div>
     </section>
@@ -66,6 +67,12 @@
             <!-- Add more content items -->
         </div>
     </section>
+
+    <section class="cart-display">
+        <h2>Your Cart</h2>
+        <!-- Items will be dynamically added here -->
+    </section>
+    
 
     <!-- Footer Section -->
     <footer>
