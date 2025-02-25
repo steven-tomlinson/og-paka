@@ -127,3 +127,4 @@ function updateCartDisplay() {
     totalElement.innerHTML = `<strong>Total: $${totalPrice.toFixed(2)}</strong>`;
     cartContainer.appendChild(totalElement);
 }
+

@@ -1,49 +1,52 @@
-/* General Styles */
+/* Dark Theme Styles */
 body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #f4f4f9;
-    color: #333;
+    background-color: #1e1e1e;
+    color: #ddd;
 }
 
 /* Header Section */
 header {
     text-align: center;
-    background-color: #007bff;
+    background-color: #333;
     color: white;
     padding: 20px;
 }
 
 .profile-pic {
     width: 240px;
-    height: 240px;
     border-radius: 50%;
     margin-bottom: 10px;
+    border: 3px solid #007bff;
 }
 
 .profile-section h1 {
     margin: 10px 0;
+    color: #fff;
 }
 
 .social-links .btn {
     display: inline-block;
     margin: 5px 10px;
     padding: 10px 15px;
-    color: #007bff;
-    background: white;
+    color: white;
+    background: #007bff;
     text-decoration: none;
     border-radius: 5px;
+    transition: background 0.3s;
 }
 
 .social-links .btn:hover {
-    background-color: #f4f4f9;
+    background-color: #0056b3;
 }
 
 /* Featured Products Section */
 .featured-products {
     padding: 20px;
     text-align: center;
+    background-color: #2a2a2a;
 }
 
 .gallery {
@@ -53,12 +56,17 @@ header {
 }
 
 .product {
-    background-color: white;
-    border: 1px solid #ccc;
+    background-color: #292929;
+    border: 1px solid #444;
     border-radius: 8px;
     padding: 15px;
     text-align: center;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s;
+}
+
+.product:hover {
+    transform: scale(1.05);
 }
 
 .product-img {
@@ -66,12 +74,13 @@ header {
     max-width: 200px;
     border-radius: 8px;
     margin-bottom: 10px;
+    border: 1px solid #555;
 }
 
 /* Content Showcase Section */
 .content-showcase {
     padding: 20px;
-    background-color: #e9ecef;
+    background-color: #222;
 }
 
 .content-gallery {
@@ -83,19 +92,31 @@ header {
 .content-item img {
     width: 100%;
     border-radius: 8px;
+    border: 1px solid #444;
 }
 
 .content-item p {
     margin-top: 10px;
     font-size: 0.9em;
-    color: #555;
+    color: #bbb;
 }
 
 /* Footer Section */
 footer {
     text-align: center;
     padding: 10px;
-    background-color: #f4f4f9;
-    color: #666;
+    background-color: #333;
+    color: #999;
     font-size: 0.9em;
+}
+
+/* Links and Buttons */
+a {
+    color: #0099ff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #66ccff;
 }
