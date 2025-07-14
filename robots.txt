@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://og-paka.com/sitemap.xml
