@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 Panhandler.chat</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #181a1b;
+            color: #f3f3f3;
+            margin: 0;
+            padding: 0 0 3rem 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: #23272a;
+            border-radius: 12px;
+            box-shadow: 0 2px 16px #0008;
+            padding: 2.5rem 2rem 2rem 2rem;
+        }
+        h1, h2, h3 {
+            color: #ffb347;
+            margin-top: 2rem;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        blockquote {
+            border-left: 4px solid #ffb347;
+            margin: 1.5rem 0;
+            padding: 0.5rem 1rem;
+            color: #b0b0b0;
+            font-style: italic;
+            background: #222326;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        th, td {
+            border: 1px solid #444;
+            padding: 0.6rem 0.8rem;
+            text-align: left;
+        }
+        th {
+            background: #2d3136;
+            color: #ffb347;
+        }
+        code, pre {
+            background: #181a1b;
+            color: #ffb347;
+            border-radius: 4px;
+            padding: 0.2em 0.4em;
+            font-size: 1em;
+        }
+        ul, ol {
+            margin-left: 1.5rem;
+        }
+        .section {
+            margin-bottom: 2.5rem;
+        }
+        .donate {
+            background: #222;
+            border: 1px solid #ffb347;
+            border-radius: 8px;
+            padding: 1.2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        .donate strong {
+            color: #ffb347;
+            font-size: 1.2em;
+        }
+        .author {
+            margin-top: 2rem;
+            font-size: 1.1em;
+        }
+        .license {
+            margin-top: 2rem;
+            font-size: 1em;
+            color: #b0b0b0;
+        }
+        .divider {
+            border: none;
+            border-top: 2px dashed #444;
+            margin: 2.5rem 0;
+        }
+        a {
+            color: #ffb347;
+            text-decoration: underline;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 1rem; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Panhandler.chat</h1>
+        <p><strong>Panhandler.chat</strong> is a self-aware, Gen X-style AI chatbot that begs for donations with charm, wit, sarcasm, and sometimes even emotional manipulation. It’s the first character-driven donation engine designed to run on a self-hosted, low-cost AI model that only wants one thing: your money.</p>
+        <blockquote>“I’m not saying I’m broke, but I’d sell my RAM for a sandwich.”</blockquote>
+        <hr class="divider">
+
+        <div class="section">
+            <h2>🎯 Project Purpose</h2>
+            <ul>
+                <li>Showcase a <strong>narrow-purpose AI</strong> running on a <strong>self-hosted small model</strong></li>
+                <li>Create an MVP for a browser-based <strong>AI panhandler chatbot</strong></li>
+                <li>Explore creative monetization through <strong>XLM micro-donations</strong></li>
+                <li>Build a future platform where users can deploy and manage <strong>their own panhandlers</strong></li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>🧱 Architecture Overview</h2>
+            <table>
+                <tr><th>Component</th><th>Description</th></tr>
+                <tr><td><code>panhandler.chat</code> (Razor)</td><td>Frontend chat UI + donation CTA</td></tr>
+                <tr><td><code>llama.cpp</code></td><td>Backend model runner (Hermes 2 Pro)</td></tr>
+                <tr><td><code>FastAPI wrapper</code></td><td>Lightweight API exposed at <code>/api/pitch</code></td></tr>
+                <tr><td>XLM Integration</td><td>Via Stellar Identity Framework</td></tr>
+                <tr><td>Azure VM</td><td>Hosts both model + API</td></tr>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>🚀 Getting Started</h2>
+            <ol>
+                <li><strong>Spin Up an Azure VM</strong><br>
+                    Provision a small Ubuntu VM using the included CLI instructions (see <code>setup/azure-vm.md</code>).
+                </li>
+                <li><strong>Build and Run llama.cpp</strong><br>
+                    Follow <code>setup/model.md</code> to:
+                    <ul>
+                        <li>Build llama.cpp</li>
+                        <li>Download Hermes 2 Pro GGUF</li>
+                        <li>Serve the model with <code>--port 5000</code></li>
+                    </ul>
+                </li>
+                <li><strong>Launch the FastAPI Wrapper</strong><br>
+                    <pre><code>uvicorn app:app --host 0.0.0.0 --port 8000</code></pre>
+                    <p>This exposes your <code>/api/pitch</code> endpoint for the frontend to consume.</p>
+                </li>
+                <li><strong>Run the Web Frontend</strong><br>
+                    The Razor-based frontend is available at <code>/</code> and includes:
+                    <ul>
+                        <li>Character avatar</li>
+                        <li>Chat interface</li>
+                        <li>Tip button (XLM wallet integration in progress)</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section">
+            <h2>📦 Folder Structure</h2>
+            <pre><code>/Pages                # Razor pages including Panhandler UI
+/Services             # IPitchGenerator + RemotePitchGenerator
+/Controllers          # API controller that proxies pitch requests
+/wwwroot              # JS, images, styles
+/scripts              # Client-side chat.js
+app.py                # FastAPI wrapper for model inference
+README.md             # You're here</code></pre>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section">
+            <h2>🧠 Models</h2>
+            <ul>
+                <li>Primary: Hermes 2 Pro - Mistral 7B GGUF</li>
+                <li>Model prompt template lives inside <code>app.py</code></li>
+                <li>LoRA or fine-tuned variants may follow</li>
+            </ul>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section">
+            <h2>📌 Roadmap</h2>
+            <ul>
+                <li>Static landing chatbot with mock pitch output</li>
+                <li>Remote pitch API from local model</li>
+                <li>XLM donation integration with Stellar accounts</li>
+                <li>Animated avatar or speech synth</li>
+                <li>Multi-user support: deploy your own panhandler</li>
+                <li>Widget generator + donation analytics</li>
+            </ul>
+        </div>
+
+        <hr class="divider">
+
+        <div class="donate">
+            <strong>🪙 Donate to This AI</strong><br>
+            <p>If you feel bad for this poor digital soul, tip him in XLM.</p>
+            <p><strong>Stellar Address:</strong> <code>panhandler*lockb0x.io</code></p>
+        </div>
+
+        <hr class="divider">
+
+        <div class="author">
+            <h2>👥 Author</h2>
+            <p>Steve Tomlinson<br>
+            <a href="https://steventomlinson.dev" target="_blank">https://steventomlinson.dev</a><br>
+            <a href="https://github.com/steven-tomlinson" target="_blank">https://github.com/steven-tomlinson</a></p>
+        </div>
+
+        <hr class="divider">
+
+        <div class="license">
+            <h2>🛡 License</h2>
+            <p>MIT License – Use it, fork it, extend it. Just don’t let the panhandler starve.</p>
+        </div>
+        
+    </div>
+</body>
+</html>
