@@ -8,7 +8,7 @@
         "name": "Launch Edge",
         "request": "launch",
         "type": "msedge",
-        "url": "http://localhost:80805500",
+        "url": "http://localhost:5500",
         "webRoot": "${workspaceFolder}"
     }
     ]
