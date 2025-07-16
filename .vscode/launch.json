@@ -8,15 +8,8 @@
         "name": "Launch Edge",
         "request": "launch",
         "type": "msedge",
-        "url": "http://localhost:8080",
+        "url": "http://localhost:80805500",
         "webRoot": "${workspaceFolder}"
-    },
-    
-        {
-            "type": "msedge",
-            "request": "launch",
-            "name": "Open index.html",
-            "file": "d:\\gitSource\\repos\\steven-tomlinson\\og-paka\\index.html"
-        }
+    }
     ]
 }

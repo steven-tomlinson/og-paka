@@ -397,4 +397,33 @@ FodyWeavers.xsd
 *.msp
 
 # JetBrains Rider
+
 *.sln.iml
+
+# --- Web Project & General Ignores ---
+# macOS system files
+.AppleDouble
+.LSOverride
+
+# System files
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+
+# Build output (if you add build tooling)
+dist/
+build/
+
+# Env files (if you add secrets)
+.env
+.env.*
+
+# Misc
+*.swp
+*.swo
+*.bak
+
+# Ignore PDF output
+*.pdf
