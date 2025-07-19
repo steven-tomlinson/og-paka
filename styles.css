@@ -218,3 +218,74 @@ a {
 a:hover {
     color: #66ccff;
 }
+
+/* Garage Sale Gallery Styles */
+.garage-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px;
+  margin: 2.5rem 0;
+  width: 100%;
+}
+
+.sale-card {
+  background: #fffef8;
+  border: 1px solid #e0ddd4;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  padding: 1.5rem 1rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.sale-card:hover {
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  transform: translateY(-4px) scale(1.03);
+}
+
+.sale-img {
+  width: 100%;
+  max-width: 180px;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  border: 1px solid #e0ddd4;
+  background: #f6f3ea;
+  object-fit: cover;
+}
+
+.sale-card h2 {
+  font-size: 1.15rem;
+  font-family: 'Space Mono', monospace;
+  color: #1a1a1a;
+  margin: 0.5rem 0 0.25rem 0;
+  text-align: center;
+}
+
+.sale-card p {
+  font-size: 0.98rem;
+  color: #444;
+  margin: 0.5rem 0 1rem 0;
+  text-align: center;
+}
+
+.sale-link {
+  display: inline-block;
+  color: #0047ab;
+  background: #f6f3ea;
+  border-radius: 6px;
+  padding: 0.5em 1.1em;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 1rem;
+  margin-top: auto;
+  transition: background 0.2s, color 0.2s;
+  border: 1px solid #e0ddd4;
+}
+
+.sale-link:hover {
+  background: #e0ddd4;
+  color: #007bff;
+  text-decoration: underline;
+}
