@@ -1,11 +1,34 @@
+/* ============================================================
+   TWILIGHT THEME — midnight dark blue tint, light blue-teal text
+   Font: Inter (sharp, clean, flat, optimized for web display)
+   All text colors are 100% opaque (no rgba on text)
+   ============================================================ */
+
+/* Dark Theme Styles */
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #080c18;
+    color: #a8d8f0;
+}
+
+/* Header Section */
+header {
+    text-align: center;
+    background-color: #0c1222;
+    color: #c9e8f8;
+    padding: 20px;
+}
+
 /* Main container for homepage */
 .main-container {
   max-width: 700px;
   margin: 40px auto 0 auto;
   padding: 2.5rem 1.5rem 0 1.5rem;
-  background: #fdfaf3;
+  background: #0c1222;
   border-radius: 16px;
-  box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  box-shadow: 0 2px 24px #050914;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -13,13 +36,15 @@
 
 /* Main title for homepage */
 .main-title {
-  font-family: 'Space Mono', monospace;
+  font-family: 'Inter', Arial, sans-serif;
+  font-weight: 700;
   font-size: 2.5rem;
   margin: 0.5rem 0 0.25rem 0;
-  color: #1a1a1a;
+  color: #5eead4;
+  letter-spacing: -0.02em;
 }
 
-/* Profile header for homepage (light theme) */
+/* Profile header for homepage */
 .main-container .profile-header {
   margin-bottom: 1.5rem;
 }
@@ -28,22 +53,22 @@
   width: 140px;
   border-radius: 50%;
   margin-bottom: 1rem;
-  border: 3px solid #e0ddd4;
+  border: 3px solid #1a3a5c;
 }
 
 /* Tagline for homepage */
 .main-container .tagline {
   font-size: 1.1rem;
-  color: #444;
+  color: #7ec8e3;
   margin-bottom: 0.5rem;
 }
 
 /* Bio card for homepage */
 .bio-card {
-  background: #fffef8;
-  border: 1px solid #e0ddd4;
+  background: #0f1729;
+  border: 1px solid #1a3a5c;
   border-radius: 10px;
-  box-shadow: 1px 1px 5px rgba(0,0,0,0.03);
+  box-shadow: 1px 1px 8px #050914;
   padding: 2rem 1.5rem 1.5rem 1.5rem;
   width: 100%;
   margin-bottom: 2.5rem;
@@ -51,19 +76,19 @@
 
 .bio-card blockquote {
   font-style: italic;
-  color: #666;
-  border-left: 4px solid #ccc;
+  color: #7ec8e3;
+  border-left: 4px solid #1e4d7a;
   margin: 2rem 0 1.5rem 0;
   padding-left: 1rem;
 }
 
 .bio-card p {
-  color: #222;
+  color: #a8d8f0;
   margin: 0.7rem 0;
 }
 
 .bio-card strong {
-  color: #1a1a1a;
+  color: #5eead4;
 }
 
 .links-row {
@@ -73,16 +98,17 @@
 }
 
 .main-link {
-  color: #0047ab;
+  color: #38bdf8;
   font-weight: 600;
   text-decoration: none;
   font-size: 1.1rem;
   transition: color 0.2s;
 }
 .main-link:hover {
-  color: #007bff;
+  color: #67e8f9;
   text-decoration: underline;
 }
+
 /* Profile header centering for ambassador articles and other pages */
 .profile-header {
   display: flex;
@@ -96,55 +122,39 @@
 .mt-2-5 {
   margin-top: 2.5rem;
 }
-/* Dark Theme Styles */
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #1e1e1e;
-    color: #ddd;
-}
-
-/* Header Section */
-header {
-    text-align: center;
-    background-color: #333;
-    color: white;
-    padding: 20px;
-}
 
 .profile-pic {
     width: 240px;
     border-radius: 50%;
     margin-bottom: 10px;
-    border: 3px solid #007bff;
+    border: 3px solid #1a3a5c;
 }
 
 .profile-section h1 {
     margin: 10px 0;
-    color: #fff;
+    color: #5eead4;
 }
 
 .social-links .btn {
     display: inline-block;
     margin: 5px 10px;
     padding: 10px 15px;
-    color: white;
-    background: #007bff;
+    color: #080c18;
+    background: #38bdf8;
     text-decoration: none;
     border-radius: 5px;
     transition: background 0.3s;
 }
 
 .social-links .btn:hover {
-    background-color: #0056b3;
+    background-color: #5eead4;
 }
 
 /* Featured Products Section */
 .featured-products {
     padding: 20px;
     text-align: center;
-    background-color: #2a2a2a;
+    background-color: #0c1222;
 }
 
 .gallery {
@@ -154,12 +164,12 @@ header {
 }
 
 .product {
-    background-color: #292929;
-    border: 1px solid #444;
+    background-color: #0f1729;
+    border: 1px solid #1a3a5c;
     border-radius: 8px;
     padding: 15px;
     text-align: center;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 12px #050914;
     transition: transform 0.3s;
 }
 
@@ -172,13 +182,13 @@ header {
     max-width: 200px;
     border-radius: 8px;
     margin-bottom: 10px;
-    border: 1px solid #555;
+    border: 1px solid #1a3a5c;
 }
 
 /* Content Showcase Section */
 .content-showcase {
     padding: 20px;
-    background-color: #222;
+    background-color: #0a0f1e;
 }
 
 .content-gallery {
@@ -190,33 +200,88 @@ header {
 .content-item img {
     width: 100%;
     border-radius: 8px;
-    border: 1px solid #444;
+    border: 1px solid #1a3a5c;
 }
 
 .content-item p {
     margin-top: 10px;
     font-size: 0.9em;
-    color: #bbb;
+    color: #7ec8e3;
 }
 
 /* Footer Section */
 footer {
     text-align: center;
     padding: 10px;
-    background-color: #333;
-    color: #999;
+    background-color: #0c1222;
+    color: #6ba3c0;
     font-size: 0.9em;
 }
 
 /* Links and Buttons */
 a {
-    color: #0099ff;
+    color: #38bdf8;
     text-decoration: none;
     transition: color 0.3s;
 }
 
 a:hover {
-    color: #66ccff;
+    color: #67e8f9;
+}
+
+/* Container and article layout (links page) */
+.container {
+  max-width: 700px;
+  margin: 40px auto 0 auto;
+  padding: 2.5rem 1.5rem;
+  color: #a8d8f0;
+}
+
+.article-main {
+  background: #0c1222;
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  margin-bottom: 2rem;
+  border: 1px solid #1a3a5c;
+}
+
+.article-main h3 {
+  font-family: 'Inter', Arial, sans-serif;
+  font-weight: 700;
+  color: #5eead4;
+  font-size: 1.1rem;
+  margin: 1.5rem 0 0.75rem 0;
+  letter-spacing: -0.01em;
+}
+
+.article-main ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem 0;
+}
+
+.article-main li {
+  margin-bottom: 0.5rem;
+}
+
+/* Link buttons (links page) */
+.link-btn {
+  display: block;
+  color: #a8d8f0;
+  background: #0f1729;
+  border: 1px solid #1a3a5c;
+  border-radius: 8px;
+  padding: 0.6em 1em;
+  font-size: 0.97rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.link-btn:hover {
+  background: #1a3a5c;
+  color: #5eead4;
+  text-decoration: none;
 }
 
 /* Garage Sale Gallery Styles */
@@ -229,10 +294,10 @@ a:hover {
 }
 
 .sale-card {
-  background: #fffef8;
-  border: 1px solid #e0ddd4;
+  background: #0f1729;
+  border: 1px solid #1a3a5c;
   border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  box-shadow: 0 2px 12px #050914;
   padding: 1.5rem 1rem 1rem 1rem;
   display: flex;
   flex-direction: column;
@@ -241,7 +306,7 @@ a:hover {
 }
 
 .sale-card:hover {
-  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  box-shadow: 0 6px 24px #050914;
   transform: translateY(-4px) scale(1.03);
 }
 
@@ -250,30 +315,31 @@ a:hover {
   max-width: 180px;
   border-radius: 8px;
   margin-bottom: 1rem;
-  border: 1px solid #e0ddd4;
-  background: #f6f3ea;
+  border: 1px solid #1a3a5c;
+  background: #0c1222;
   object-fit: cover;
 }
 
 .sale-card h2 {
   font-size: 1.15rem;
-  font-family: 'Space Mono', monospace;
-  color: #1a1a1a;
+  font-family: 'Inter', Arial, sans-serif;
+  font-weight: 700;
+  color: #5eead4;
   margin: 0.5rem 0 0.25rem 0;
   text-align: center;
 }
 
 .sale-card p {
   font-size: 0.98rem;
-  color: #444;
+  color: #a8d8f0;
   margin: 0.5rem 0 1rem 0;
   text-align: center;
 }
 
 .sale-link {
   display: inline-block;
-  color: #0047ab;
-  background: #f6f3ea;
+  color: #080c18;
+  background: #38bdf8;
   border-radius: 6px;
   padding: 0.5em 1.1em;
   font-weight: 600;
@@ -281,11 +347,11 @@ a:hover {
   font-size: 1rem;
   margin-top: auto;
   transition: background 0.2s, color 0.2s;
-  border: 1px solid #e0ddd4;
+  border: 1px solid #1a3a5c;
 }
 
 .sale-link:hover {
-  background: #e0ddd4;
-  color: #007bff;
-  text-decoration: underline;
+  background: #5eead4;
+  color: #080c18;
+  text-decoration: none;
 }
