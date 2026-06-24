@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OG Paka – Projects</title>
+  <meta name="description" content="Active builds and open source projects from Steven Tomlinson (OG Paka) and the Lockb0x LLC ecosystem.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Space+Mono&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .projects-container {
+      max-width: 860px;
+      margin: 40px auto 0 auto;
+      padding: 2.5rem 1.5rem 3rem 1.5rem;
+    }
+
+    .projects-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .projects-header h1 {
+      font-family: 'Space Mono', monospace;
+      font-size: 2rem;
+      color: #1a1a1a;
+      margin: 0.4rem 0 0.2rem 0;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #0047ab;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+    .back-link:hover { color: #007bff; text-decoration: underline; }
+
+    .section-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.25rem;
+      color: #1a1a1a;
+      border-bottom: 2px solid #e0ddd4;
+      padding-bottom: 0.5rem;
+      margin: 2.5rem 0 1.5rem 0;
+    }
+
+    .section-note {
+      font-size: 0.92rem;
+      color: #666;
+      margin: -1rem 0 1.5rem 0;
+      font-style: italic;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: #fffef8;
+      border: 1px solid #e0ddd4;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      padding: 1.5rem 1.5rem 1.25rem 1.5rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .project-card:hover {
+      box-shadow: 0 6px 22px rgba(0,0,0,0.10);
+      transform: translateY(-2px);
+    }
+
+    .project-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .project-name {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      text-decoration: none;
+    }
+    .project-name:hover { color: #0047ab; text-decoration: underline; }
+
+    .project-status {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25em 0.7em;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .status-private { background: #f6f3ea; color: #6b5b2e; border: 1px solid #e0ddd4; }
+    .status-public  { background: #e8f5e9; color: #2e6b3e; border: 1px solid #b2dfdb; }
+
+    .project-desc {
+      color: #333;
+      font-size: 0.97rem;
+      line-height: 1.6;
+      margin: 0.6rem 0 0.9rem 0;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.2rem;
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 0.9rem;
+    }
+
+    .project-meta span { display: flex; align-items: center; gap: 0.3em; }
+
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .tech-badge {
+      background: #f6f3ea;
+      border: 1px solid #e0ddd4;
+      border-radius: 4px;
+      padding: 0.2em 0.55em;
+      font-size: 0.8rem;
+      color: #444;
+      font-family: 'Space Mono', monospace;
+    }
+
+    .trl-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: #666;
+    }
+
+    .trl-label { white-space: nowrap; font-weight: 600; color: #444; }
+
+    .trl-dots {
+      display: flex;
+      gap: 3px;
+    }
+
+    .trl-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #e0ddd4;
+    }
+    .trl-dot.filled { background: #0047ab; }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+    }
+
+    .proj-link {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0047ab;
+      background: #f6f3ea;
+      border: 1px solid #e0ddd4;
+      border-radius: 6px;
+      padding: 0.3em 0.8em;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .proj-link:hover { background: #e0ddd4; color: #007bff; text-decoration: underline; }
+
+    .trl-legend {
+      background: #f6f3ea;
+      border: 1px solid #e0ddd4;
+      border-radius: 8px;
+      padding: 0.85rem 1.1rem;
+      font-size: 0.82rem;
+      color: #555;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+    .trl-legend strong { color: #1a1a1a; }
+
+    .profile-pic-sm {
+      width: 72px;
+      border-radius: 50%;
+      margin-bottom: 0.6rem;
+      border: 2px solid #e0ddd4;
+    }
+
+    @media (max-width: 600px) {
+      .projects-container { padding: 1.5rem 1rem 2rem 1rem; }
+      .projects-header h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="projects-container">
+    <div class="projects-header">
+      <a href="index.html">
+        <img src="/steven_tomlinson.JPG" alt="OG Paka" class="profile-pic-sm">
+      </a>
+      <h1>Projects</h1>
+      <p class="tagline" style="color:#555;font-size:1rem;margin:0 0 0.5rem 0;">Lockb0x LLC · Active Builds · Open Source</p>
+    </div>
+
+    <a class="back-link" href="index.html">← Back to OG Paka</a>
+
+    <div class="trl-legend">
+      <strong>Quality Scale: NASA Technology Readiness Level (TRL)</strong><br>
+      TRL 1–3 = Concept / Basic research &nbsp;|&nbsp;
+      TRL 4–5 = Prototype / Lab-validated &nbsp;|&nbsp;
+      TRL 6–7 = Operational demo / Near-production &nbsp;|&nbsp;
+      TRL 8–9 = Production-proven
+    </div>
+
+    <!-- ── ACTIVE PRIVATE BUILDS ── -->
+    <h2 class="section-title">Active Builds</h2>
+    <p class="section-note">Private repositories under active development. Descriptions based on public information, roadmaps, and deployed sites.</p>
+
+    <div class="project-grid">
+
+      <!-- pakana.net -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <a class="project-name" href="https://pakana.net" target="_blank" rel="noopener">pakana.net</a>
+          <span class="project-status status-private">🔒 Private</span>
+        </div>
+        <p class="project-desc">
+          Pakana.net is the flagship DeFi and FinTech platform developed by Lockb0x LLC. It serves as a comprehensive Stellar blockchain financial services hub — handling payment processing, smart contract and document lifecycle management, fiat bank account integration, and QuickBooks accounting connectivity. The platform is the production proving ground for the entire Pakana component suite and targets enterprise clients that need legally-compliant, blockchain-anchored financial workflows aligned with GDPR and U.S. Uniform Commercial Code (UCC) Section 12. Currently in beta with active refinement of the fiat on-ramp and DeFi modules.
+        </p>
+        <div class="tech-list">
+          <span class="tech-badge">ASP.NET Core</span>
+          <span class="tech-badge">Blazor / Razor</span>
+          <span class="tech-badge">Stellar Blockchain</span>
+          <span class="tech-badge">Microsoft Azure</span>
+          <span class="tech-badge">Stellar SDK (JS)</span>
+          <span class="tech-badge">Pakana Components</span>
+          <span class="tech-badge">QuickBooks API</span>
+          <span class="tech-badge">UCC §12 Compliance</span>
+          <span class="tech-badge">PostgreSQL</span>
+        </div>
+        <div class="trl-bar">
+          <span class="trl-label">TRL 7</span>
+          <div class="trl-dots">
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot"></div><div class="trl-dot"></div>
+          </div>
+          <span>Beta — operational environment, active hardening</span>
+        </div>
+        <div class="project-links">
+          <a class="proj-link" href="https://pakana.net" target="_blank" rel="noopener">🌐 pakana.net</a>
+          <a class="proj-link" href="https://www.pakanacomponents.com" target="_blank" rel="noopener">📦 PakanaComponents.com</a>
+        </div>
+      </div>
+
+      <!-- nodezero -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <a class="project-name" href="https://node-zero.xyz" target="_blank" rel="noopener">NodeZero</a>
+          <span class="project-status status-private">🔒 Private</span>
+        </div>
+        <p class="project-desc">
+          NodeZero is a decentralized alternate reality game (ARG) and lore archive that layers interactive storytelling across multiple blockchain networks. Players gather encrypted fragments, solve multi-stage puzzles, and contribute canonical stories — each accepted contribution is dual-anchored: committed to GitHub as an immutable record <em>and</em> minted as an NFT on the Lamina1 platform. Access is gated through a Linea Proof of Humanity check (SumSub/Linea Hub), preventing bot farming while keeping identity pseudonymous. The backend private repo powers the site, game engine logic, puzzle state management, and reward distribution via Stellar.
+        </p>
+        <div class="tech-list">
+          <span class="tech-badge">HTML / JS</span>
+          <span class="tech-badge">Linea (EVM)</span>
+          <span class="tech-badge">MetaMask</span>
+          <span class="tech-badge">Lamina1 NFT</span>
+          <span class="tech-badge">Stellar</span>
+          <span class="tech-badge">Proof of Humanity</span>
+          <span class="tech-badge">GitHub as Ledger</span>
+          <span class="tech-badge">Markdown / HTML Fragments</span>
+        </div>
+        <div class="trl-bar">
+          <span class="trl-label">TRL 7</span>
+          <div class="trl-dots">
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot"></div><div class="trl-dot"></div>
+          </div>
+          <span>Live at node-zero.xyz, active community contribution cycle</span>
+        </div>
+        <div class="project-links">
+          <a class="proj-link" href="https://node-zero.xyz" target="_blank" rel="noopener">🌐 node-zero.xyz</a>
+          <a class="proj-link" href="https://bsky.app/profile/node-zero.xyz" target="_blank" rel="noopener">🦋 Bluesky</a>
+          <a class="proj-link" href="https://github.com/lockb0x-llc/node-zero" target="_blank" rel="noopener">📂 Public Archive</a>
+        </div>
+      </div>
+
+      <!-- social -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <span class="project-name">Social</span>
+          <span class="project-status status-private">🔒 Private</span>
+        </div>
+        <p class="project-desc">
+          Social is a community and creator networking platform built on top of the Lockb0x identity and data-sovereignty stack. The platform enables blockchain-verified profiles, sovereign content ownership, and on-chain social graphs — giving creators and communities control over their data without relying on centralized intermediaries. Designed to integrate with the broader Pakana and NodeZero ecosystems, it provides opt-in public presence backed by cryptographic identity anchors rather than platform accounts.
+        </p>
+        <div class="tech-list">
+          <span class="tech-badge">ASP.NET Core</span>
+          <span class="tech-badge">Stellar Identity</span>
+          <span class="tech-badge">Lockb0x Protocol</span>
+          <span class="tech-badge">Decentralized Identity</span>
+          <span class="tech-badge">W3C DIDs</span>
+          <span class="tech-badge">Microsoft Azure</span>
+        </div>
+        <div class="trl-bar">
+          <span class="trl-label">TRL 4</span>
+          <div class="trl-dots">
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot"></div><div class="trl-dot"></div>
+            <div class="trl-dot"></div><div class="trl-dot"></div><div class="trl-dot"></div>
+          </div>
+          <span>Active development — architecture validated, features in progress</span>
+        </div>
+      </div>
+
+      <!-- hotkane.com -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <span class="project-name">HotKane.com</span>
+          <span class="project-status status-private">🔒 Private</span>
+        </div>
+        <p class="project-desc">
+          HotKane.com is a web platform focused on content discovery and community engagement, built with a modern full-stack architecture. Developed within the Lockb0x LLC ecosystem, it layers creator-focused features on top of the organization's existing identity and blockchain infrastructure. The project explores new models for monetization and audience interaction outside the boundaries of major social media platforms.
+        </p>
+        <div class="tech-list">
+          <span class="tech-badge">Full-Stack Web</span>
+          <span class="tech-badge">Content Platform</span>
+          <span class="tech-badge">Microsoft Azure</span>
+          <span class="tech-badge">Stellar Payments</span>
+        </div>
+        <div class="trl-bar">
+          <span class="trl-label">TRL 5</span>
+          <div class="trl-dots">
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot"></div>
+            <div class="trl-dot"></div><div class="trl-dot"></div><div class="trl-dot"></div>
+          </div>
+          <span>Prototype validated — pre-launch build phase</span>
+        </div>
+        <div class="project-links">
+          <a class="proj-link" href="https://hotkane.com" target="_blank" rel="noopener">🌐 hotkane.com</a>
+        </div>
+      </div>
+
+    </div><!-- /project-grid active builds -->
+
+
+    <!-- ── TOP 10 OPEN SOURCE ── -->
+    <h2 class="section-title">Open Source · Lockb0x LLC</h2>
+    <p class="section-note">Top 10 most recently active public repositories from the <a href="https://github.com/lockb0x-llc" target="_blank" rel="noopener">lockb0x-llc</a> GitHub organization.</p>
+
+    <div class="project-grid">
+
+      <!-- stellar-toys -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <a class="project-name" href="https://github.com/lockb0x-llc/stellar-toys" target="_blank" rel="noopener">stellar-toys</a>
+          <span class="project-status status-public">⚡ Public</span>
+        </div>
+        <p class="project-desc">
+          A public gallery of self-contained, single-page Stellar Network analysis and visualization experiments. Each "toy" is a standalone HTML file — no build step, no backend — designed to demonstrate real-time data pulls from the Stellar Horizon API. Includes a Stellar Ledger Analyzer and a Slate Network Pulse dashboard. Developed to support and prototype features for Pakana.net.
+        </p>
+        <div class="project-meta">
+          <span>🌐 HTML/JavaScript</span>
+          <span>🔭 Stellar Horizon API</span>
+        </div>
+        <div class="tech-list">
+          <span class="tech-badge">HTML</span>
+          <span class="tech-badge">JavaScript</span>
+          <span class="tech-badge">Stellar Horizon API</span>
+          <span class="tech-badge">Data Visualization</span>
+        </div>
+        <div class="trl-bar">
+          <span class="trl-label">TRL 6</span>
+          <div class="trl-dots">
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot"></div><div class="trl-dot"></div><div class="trl-dot"></div>
+          </div>
+          <span>Functional demonstrations, browser-deployable</span>
+        </div>
+        <div class="project-links">
+          <a class="proj-link" href="https://github.com/lockb0x-llc/stellar-toys" target="_blank" rel="noopener">📂 GitHub</a>
+        </div>
+      </div>
+
+      <!-- Pakana-Stellar-Razor-Components -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <a class="project-name" href="https://github.com/lockb0x-llc/Pakana-Stellar-Razor-Components" target="_blank" rel="noopener">Pakana-Stellar-Razor-Components</a>
+          <span class="project-status status-public">⚡ Public</span>
+        </div>
+        <p class="project-desc">
+          A NuGet component library providing reusable ASP.NET Razor and Blazor UI components for Stellar blockchain integration. Funded by the Stellar Community Foundation (SCF-25), this library enables .NET developers to embed Stellar account creation, payments, multi-signature wallets, and trustline management directly into web applications with minimal configuration. Currently at v1.0.0, distributed via NuGet.org and used in the Pakana.net production platform.
+        </p>
+        <div class="project-meta">
+          <span>⭐ 9 stars</span>
+          <span>🍴 3 forks</span>
+          <span>📦 NuGet published</span>
+        </div>
+        <div class="tech-list">
+          <span class="tech-badge">C#</span>
+          <span class="tech-badge">ASP.NET Core</span>
+          <span class="tech-badge">Blazor</span>
+          <span class="tech-badge">Razor Components</span>
+          <span class="tech-badge">Stellar SDK (JS)</span>
+          <span class="tech-badge">NuGet</span>
+          <span class="tech-badge">Stellar Blockchain</span>
+        </div>
+        <div class="trl-bar">
+          <span class="trl-label">TRL 8</span>
+          <div class="trl-dots">
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot"></div>
+          </div>
+          <span>Published NuGet package in production use</span>
+        </div>
+        <div class="project-links">
+          <a class="proj-link" href="https://github.com/lockb0x-llc/Pakana-Stellar-Razor-Components" target="_blank" rel="noopener">📂 GitHub</a>
+          <a class="proj-link" href="https://www.pakanacomponents.com" target="_blank" rel="noopener">📖 Docs</a>
+        </div>
+      </div>
+
+      <!-- loan-state-ledger -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <a class="project-name" href="https://github.com/lockb0x-llc/loan-state-ledger" target="_blank" rel="noopener">loan-state-ledger</a>
+          <span class="project-status status-public">⚡ Public</span>
+        </div>
+        <p class="project-desc">
+          A TypeScript/Next.js web application that models syndicated and agented loans as deterministic state machines. Instead of fragmented email threads and spreadsheets, LSL provides a single authoritative, append-only ledger of loan events — each with explicit assertions, multi-party acknowledgements, and effective timestamps. Implements the Lockb0x Protocol for tamper-evident data custody. Built as a hackathon prototype to prove the concept; targets loan operations teams, agent banks, credit officers, and legal/compliance departments.
+        </p>
+        <div class="project-meta">
+          <span>⚙️ IETF Internet Draft</span>
+          <span>🏦 FinTech / Legal</span>
+        </div>
+        <div class="tech-list">
+          <span class="tech-badge">TypeScript</span>
+          <span class="tech-badge">Next.js</span>
+          <span class="tech-badge">React</span>
+          <span class="tech-badge">Tailwind CSS</span>
+          <span class="tech-badge">Lockb0x Protocol</span>
+          <span class="tech-badge">State Machines</span>
+        </div>
+        <div class="trl-bar">
+          <span class="trl-label">TRL 5</span>
+          <div class="trl-dots">
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot"></div>
+            <div class="trl-dot"></div><div class="trl-dot"></div><div class="trl-dot"></div>
+          </div>
+          <span>Hackathon prototype — fully functional, not yet production-hardened</span>
+        </div>
+        <div class="project-links">
+          <a class="proj-link" href="https://github.com/lockb0x-llc/loan-state-ledger" target="_blank" rel="noopener">📂 GitHub</a>
+        </div>
+      </div>
+
+      <!-- liquidity-dashboard -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <a class="project-name" href="https://github.com/lockb0x-llc/liquidity-dashboard" target="_blank" rel="noopener">liquidity-dashboard</a>
+          <span class="project-status status-public">⚡ Public</span>
+        </div>
+        <p class="project-desc">
+          A modular Python/Streamlit dashboard for tracking and visualizing systemic liquidity stress indicators in the U.S. financial system. Monitors ON RRP balances, bank reserve levels, SOFR spreads, Standing Repo Facility usage, and Treasury issuance patterns. Containerized with Docker for portability and designed for forensic analysts, macro strategists, and capital allocators who need a clear, real-time picture of structural liquidity stress.
+        </p>
+        <div class="project-meta">
+          <span>📊 Macro Finance</span>
+          <span>🐳 Docker</span>
+        </div>
+        <div class="tech-list">
+          <span class="tech-badge">Python</span>
+          <span class="tech-badge">Streamlit</span>
+          <span class="tech-badge">Docker</span>
+          <span class="tech-badge">Data Visualization</span>
+          <span class="tech-badge">Financial APIs</span>
+        </div>
+        <div class="trl-bar">
+          <span class="trl-label">TRL 6</span>
+          <div class="trl-dots">
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot"></div><div class="trl-dot"></div><div class="trl-dot"></div>
+          </div>
+          <span>Containerized, deployable — operational prototype</span>
+        </div>
+        <div class="project-links">
+          <a class="proj-link" href="https://github.com/lockb0x-llc/liquidity-dashboard" target="_blank" rel="noopener">📂 GitHub</a>
+        </div>
+      </div>
+
+      <!-- lockb0x-protocol -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <a class="project-name" href="https://github.com/lockb0x-llc/lockb0x-protocol" target="_blank" rel="noopener">lockb0x-protocol</a>
+          <span class="project-status status-public">⚡ Public</span>
+        </div>
+        <p class="project-desc">
+          An open standard and C# reference implementation for proving the existence, integrity, and custodianship of digital data — submitted as an IETF Internet Draft (<em>draft-tomlinson-lockb0x</em>). At its core, a <strong>Codex Entry</strong> links storage proofs (IPFS, S3, Azure Blob), cryptographic integrity hashes, multi-algorithm signatures (Ed25519, ES256K, RS256), and blockchain anchors (Stellar, Ethereum, Avalanche) into a tamper-evident chain of custody. Aligned with W3C DIDs, Verifiable Credentials, RFC 6920, RFC 7515, GDPR, and U.S. UCC Section 12 — enabling Controllable Electronic Records (CER) for use in commerce, legal proceedings, and cross-organizational audits.
+        </p>
+        <div class="project-meta">
+          <span>⭐ 6 stars</span>
+          <span>📜 IETF Internet Draft</span>
+          <span>⚖️ UCC §12 / GDPR</span>
+        </div>
+        <div class="tech-list">
+          <span class="tech-badge">C#</span>
+          <span class="tech-badge">Ed25519 / ES256K</span>
+          <span class="tech-badge">IPFS</span>
+          <span class="tech-badge">Stellar</span>
+          <span class="tech-badge">W3C DIDs / VCs</span>
+          <span class="tech-badge">RFC 6920 / RFC 7515</span>
+          <span class="tech-badge">JCS (RFC 8785)</span>
+        </div>
+        <div class="trl-bar">
+          <span class="trl-label">TRL 6</span>
+          <div class="trl-dots">
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot"></div><div class="trl-dot"></div><div class="trl-dot"></div>
+          </div>
+          <span>Core, signing, and verifier modules fully tested — storage/anchor adapters in progress</span>
+        </div>
+        <div class="project-links">
+          <a class="proj-link" href="https://github.com/lockb0x-llc/lockb0x-protocol" target="_blank" rel="noopener">📂 GitHub</a>
+          <a class="proj-link" href="https://datatracker.ietf.org/doc/draft-tomlinson-lockb0x/00" target="_blank" rel="noopener">📋 IETF Draft</a>
+        </div>
+      </div>
+
+      <!-- node-zero (public archive) -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <a class="project-name" href="https://github.com/lockb0x-llc/node-zero" target="_blank" rel="noopener">node-zero (Public Archive)</a>
+          <span class="project-status status-public">⚡ Public</span>
+        </div>
+        <p class="project-desc">
+          The public lore archive and contribution portal for the NodeZero ARG/metaverse project. Houses canonical stories, character dossiers, timeline lore, glossary, and community-contributed fragments. Contributors follow a dual-anchoring model: every merged pull request is also minted as a Lamina1 NFT, making each fragment immutably attributed on-chain. The archive is structured to support Markdown storytellers and HTML architects, preserving the immutable causality of the block-universe narrative.
+        </p>
+        <div class="project-meta">
+          <span>⭐ 1 star</span>
+          <span>🌐 node-zero.xyz</span>
+        </div>
+        <div class="tech-list">
+          <span class="tech-badge">HTML</span>
+          <span class="tech-badge">Markdown</span>
+          <span class="tech-badge">Lamina1 NFT</span>
+          <span class="tech-badge">Linea (EVM)</span>
+          <span class="tech-badge">Stellar</span>
+          <span class="tech-badge">GitHub as Ledger</span>
+        </div>
+        <div class="trl-bar">
+          <span class="trl-label">TRL 7</span>
+          <div class="trl-dots">
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot"></div><div class="trl-dot"></div>
+          </div>
+          <span>Live archive, active contribution cycle</span>
+        </div>
+        <div class="project-links">
+          <a class="proj-link" href="https://github.com/lockb0x-llc/node-zero" target="_blank" rel="noopener">📂 GitHub</a>
+          <a class="proj-link" href="https://node-zero.xyz" target="_blank" rel="noopener">🌐 node-zero.xyz</a>
+        </div>
+      </div>
+
+      <!-- relayforge -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <a class="project-name" href="https://github.com/lockb0x-llc/relayforge" target="_blank" rel="noopener">relayforge</a>
+          <span class="project-status status-public">⚡ Public</span>
+        </div>
+        <p class="project-desc">
+          RelayForge is a decentralized infrastructure orchestration platform that lets teams automate complex workflows across cloud, on-premise, and hybrid environments — avoiding vendor lock-in and providing full operational auditability. Features a Go API server (Gin), Next.js web UI, federated distributed runners, a CLI, and YAML-defined workflow templates. Integrates with GitHub OAuth, Docker, PostgreSQL, AWS, GCP, and Azure. Designed for platform engineering teams, multi-cloud deployments, and automated DevSecOps pipelines.
+        </p>
+        <div class="tech-list">
+          <span class="tech-badge">Go</span>
+          <span class="tech-badge">Next.js / React</span>
+          <span class="tech-badge">PostgreSQL</span>
+          <span class="tech-badge">Docker</span>
+          <span class="tech-badge">GitHub OAuth</span>
+          <span class="tech-badge">JWT</span>
+          <span class="tech-badge">YAML Workflows</span>
+          <span class="tech-badge">WebSockets</span>
+          <span class="tech-badge">Multi-cloud</span>
+        </div>
+        <div class="trl-bar">
+          <span class="trl-label">TRL 6</span>
+          <div class="trl-dots">
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot"></div><div class="trl-dot"></div><div class="trl-dot"></div>
+          </div>
+          <span>Full architecture, Docker-ready, pre-production</span>
+        </div>
+        <div class="project-links">
+          <a class="proj-link" href="https://github.com/lockb0x-llc/relayforge" target="_blank" rel="noopener">📂 GitHub</a>
+        </div>
+      </div>
+
+      <!-- panhandlerAI -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <a class="project-name" href="panhandlerAI.html">panhandlerAI</a>
+          <span class="project-status status-public">⚡ Public</span>
+        </div>
+        <p class="project-desc">
+          Panhandler.chat is a narrow-purpose AI chatbot that begs for XLM donations using Gen X-era wit, sarcasm, and charm. The stack runs a self-hosted Hermes 2 Pro (Mistral 7B GGUF) model via llama.cpp on an Azure VM, exposed through a FastAPI wrapper, consumed by an ASP.NET Core Razor frontend. Demonstrates how small, character-driven AI personas can be deployed cheaply on private infrastructure and monetized via Stellar micro-payments — with a roadmap toward a multi-user "deploy your own panhandler" platform.
+        </p>
+        <div class="tech-list">
+          <span class="tech-badge">llama.cpp</span>
+          <span class="tech-badge">Hermes 2 Pro (Mistral 7B)</span>
+          <span class="tech-badge">FastAPI</span>
+          <span class="tech-badge">Python</span>
+          <span class="tech-badge">ASP.NET Core Razor</span>
+          <span class="tech-badge">Stellar / XLM</span>
+          <span class="tech-badge">Azure VM</span>
+        </div>
+        <div class="trl-bar">
+          <span class="trl-label">TRL 6</span>
+          <div class="trl-dots">
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot"></div><div class="trl-dot"></div><div class="trl-dot"></div>
+          </div>
+          <span>MVP deployed — XLM donation integration in progress</span>
+        </div>
+        <div class="project-links">
+          <a class="proj-link" href="panhandlerAI.html">📄 Setup Guide</a>
+          <a class="proj-link" href="https://github.com/lockb0x-llc/panhandlerAI" target="_blank" rel="noopener">📂 GitHub</a>
+        </div>
+      </div>
+
+      <!-- Stellar-DotNet-Identity-Framework -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <a class="project-name" href="https://github.com/lockb0x-llc/Stellar-DotNet-Identity-Framework" target="_blank" rel="noopener">Stellar-DotNet-Identity-Framework</a>
+          <span class="project-status status-public">⚡ Public</span>
+        </div>
+        <p class="project-desc">
+          A Visual Studio project template that integrates Stellar blockchain account management into the Microsoft Identity Platform (ASP.NET Core Identity / Microsoft Entra). Adds QR-code-based MFA with Stellar transaction signing, Freighter wallet authentication, and Muxed account-based role/group management — giving developers a production-ready starting point for blockchain-integrated .NET web apps. Saves weeks of boilerplate compared to building from scratch, and pairs seamlessly with the Pakana component suite.
+        </p>
+        <div class="project-meta">
+          <span>⭐ 3 stars</span>
+          <span>🍴 1 fork</span>
+        </div>
+        <div class="tech-list">
+          <span class="tech-badge">C#</span>
+          <span class="tech-badge">ASP.NET Core</span>
+          <span class="tech-badge">Microsoft Identity</span>
+          <span class="tech-badge">Entity Framework</span>
+          <span class="tech-badge">PostgreSQL</span>
+          <span class="tech-badge">Stellar SDK</span>
+          <span class="tech-badge">OAuth 2.0 / OIDC</span>
+          <span class="tech-badge">Freighter Wallet</span>
+        </div>
+        <div class="trl-bar">
+          <span class="trl-label">TRL 7</span>
+          <div class="trl-dots">
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot"></div><div class="trl-dot"></div>
+          </div>
+          <span>Production-ready template, used as Pakana foundation</span>
+        </div>
+        <div class="project-links">
+          <a class="proj-link" href="https://github.com/lockb0x-llc/Stellar-DotNet-Identity-Framework" target="_blank" rel="noopener">📂 GitHub</a>
+        </div>
+      </div>
+
+      <!-- SDEX-Razor-Components -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <a class="project-name" href="https://github.com/lockb0x-llc/SDEX-Razor-Components" target="_blank" rel="noopener">SDEX-Razor-Components</a>
+          <span class="project-status status-public">⚡ Public</span>
+        </div>
+        <p class="project-desc">
+          A NuGet library (<em>PakanaRazorSDEX</em>) providing Razor components for integrating Stellar Decentralized Exchange (SDEX) trading features into .NET applications. Covers the full trading surface: real-time order books, open/completed orders, buy/sell offer submission, portfolio tracking, market depth visualization, transaction history, fee calculators, multi-account/multi-sig management, and optional Soroban smart contract integration. Extends the Stellar Identity Framework and Pakana components to create a complete .NET DeFi application stack.
+        </p>
+        <div class="project-meta">
+          <span>⭐ 2 stars</span>
+          <span>🍴 1 fork</span>
+          <span>📦 NuGet v0.0.4</span>
+        </div>
+        <div class="tech-list">
+          <span class="tech-badge">C#</span>
+          <span class="tech-badge">ASP.NET Core</span>
+          <span class="tech-badge">Razor</span>
+          <span class="tech-badge">Stellar SDK (JS)</span>
+          <span class="tech-badge">SDEX / Horizon API</span>
+          <span class="tech-badge">NuGet</span>
+          <span class="tech-badge">Soroban (optional)</span>
+        </div>
+        <div class="trl-bar">
+          <span class="trl-label">TRL 7</span>
+          <div class="trl-dots">
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot filled"></div>
+            <div class="trl-dot filled"></div><div class="trl-dot"></div><div class="trl-dot"></div>
+          </div>
+          <span>Published NuGet package, production-ready</span>
+        </div>
+        <div class="project-links">
+          <a class="proj-link" href="https://github.com/lockb0x-llc/SDEX-Razor-Components" target="_blank" rel="noopener">📂 GitHub</a>
+          <a class="proj-link" href="https://www.nuget.org/packages/PakanaRazorSDEX" target="_blank" rel="noopener">📦 NuGet</a>
+        </div>
+      </div>
+
+    </div><!-- /project-grid open source -->
+
+    <div style="margin-top:3rem;text-align:center;">
+      <a class="back-link" href="index.html">← Back to OG Paka</a>
+    </div>
+
+    <footer style="text-align:center;padding:1.5rem 0 0.5rem 0;color:#888;font-size:0.88rem;">
+      &copy; 2025 Steven Tomlinson ·
+      <a href="https://github.com/lockb0x-llc" target="_blank" rel="noopener">lockb0x-llc</a> ·
+      <a href="https://bsky.app/profile/og-paka.com" target="_blank" rel="noopener">Bluesky</a>
+    </footer>
+  </div>
+</body>
+</html>
