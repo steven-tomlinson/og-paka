@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OG Paka – Projects</title>
   <meta name="description" content="Active builds and open source projects from Steven Tomlinson (OG Paka) and the Lockb0x LLC ecosystem.">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Space+Mono&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
   <link rel="stylesheet" href="styles.css">
   <style>
     .projects-container {
@@ -22,34 +22,38 @@
     }
 
     .projects-header h1 {
-      font-family: 'Space Mono', monospace;
+      font-family: 'Inter', Arial, sans-serif;
+      font-weight: 700;
       font-size: 2rem;
-      color: #1a1a1a;
+      color: #5eead4;
       margin: 0.4rem 0 0.2rem 0;
+      letter-spacing: -0.02em;
     }
 
     .back-link {
       display: inline-block;
-      color: #0047ab;
+      color: #38bdf8;
       font-weight: 600;
       text-decoration: none;
       font-size: 0.95rem;
       margin-bottom: 1.5rem;
     }
-    .back-link:hover { color: #007bff; text-decoration: underline; }
+    .back-link:hover { color: #67e8f9; text-decoration: underline; }
 
     .section-title {
-      font-family: 'Space Mono', monospace;
+      font-family: 'Inter', Arial, sans-serif;
+      font-weight: 700;
       font-size: 1.25rem;
-      color: #1a1a1a;
-      border-bottom: 2px solid #e0ddd4;
+      color: #5eead4;
+      border-bottom: 2px solid #1a3a5c;
       padding-bottom: 0.5rem;
       margin: 2.5rem 0 1.5rem 0;
+      letter-spacing: -0.01em;
     }
 
     .section-note {
       font-size: 0.92rem;
-      color: #666;
+      color: #6ba3c0;
       margin: -1rem 0 1.5rem 0;
       font-style: italic;
     }
@@ -61,15 +65,15 @@
     }
 
     .project-card {
-      background: #fffef8;
-      border: 1px solid #e0ddd4;
+      background: #0f1729;
+      border: 1px solid #1a3a5c;
       border-radius: 12px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      box-shadow: 0 2px 10px #050914;
       padding: 1.5rem 1.5rem 1.25rem 1.5rem;
       transition: box-shadow 0.2s, transform 0.2s;
     }
     .project-card:hover {
-      box-shadow: 0 6px 22px rgba(0,0,0,0.10);
+      box-shadow: 0 6px 22px #050914;
       transform: translateY(-2px);
     }
 
@@ -83,13 +87,13 @@
     }
 
     .project-name {
-      font-family: 'Space Mono', monospace;
+      font-family: 'Inter', Arial, sans-serif;
       font-size: 1.15rem;
       font-weight: 700;
-      color: #1a1a1a;
+      color: #5eead4;
       text-decoration: none;
     }
-    .project-name:hover { color: #0047ab; text-decoration: underline; }
+    .project-name:hover { color: #38bdf8; text-decoration: underline; }
 
     .project-status {
       font-size: 0.8rem;
@@ -98,11 +102,11 @@
       border-radius: 20px;
       white-space: nowrap;
     }
-    .status-private { background: #f6f3ea; color: #6b5b2e; border: 1px solid #e0ddd4; }
-    .status-public  { background: #e8f5e9; color: #2e6b3e; border: 1px solid #b2dfdb; }
+    .status-private { background: #0c1a2e; color: #7ec8e3; border: 1px solid #1a3a5c; }
+    .status-public  { background: #0a1e1a; color: #5eead4; border: 1px solid #1a4a3a; }
 
     .project-desc {
-      color: #333;
+      color: #a8d8f0;
       font-size: 0.97rem;
       line-height: 1.6;
       margin: 0.6rem 0 0.9rem 0;
@@ -113,7 +117,7 @@
       flex-wrap: wrap;
       gap: 0.5rem 1.2rem;
       font-size: 0.85rem;
-      color: #555;
+      color: #6ba3c0;
       margin-bottom: 0.9rem;
     }
 
@@ -127,13 +131,13 @@
     }
 
     .tech-badge {
-      background: #f6f3ea;
-      border: 1px solid #e0ddd4;
+      background: #0c1a2e;
+      border: 1px solid #1a3a5c;
       border-radius: 4px;
       padding: 0.2em 0.55em;
       font-size: 0.8rem;
-      color: #444;
-      font-family: 'Space Mono', monospace;
+      color: #7ec8e3;
+      font-family: 'Inter', Arial, sans-serif;
     }
 
     .trl-bar {
@@ -141,10 +145,10 @@
       align-items: center;
       gap: 0.5rem;
       font-size: 0.82rem;
-      color: #666;
+      color: #6ba3c0;
     }
 
-    .trl-label { white-space: nowrap; font-weight: 600; color: #444; }
+    .trl-label { white-space: nowrap; font-weight: 600; color: #7ec8e3; }
 
     .trl-dots {
       display: flex;
@@ -155,9 +159,9 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: #e0ddd4;
+      background: #1a3a5c;
     }
-    .trl-dot.filled { background: #0047ab; }
+    .trl-dot.filled { background: #38bdf8; }
 
     .project-links {
       display: flex;
@@ -170,33 +174,33 @@
       display: inline-block;
       font-size: 0.85rem;
       font-weight: 600;
-      color: #0047ab;
-      background: #f6f3ea;
-      border: 1px solid #e0ddd4;
+      color: #080c18;
+      background: #38bdf8;
+      border: 1px solid #1a3a5c;
       border-radius: 6px;
       padding: 0.3em 0.8em;
       text-decoration: none;
       transition: background 0.2s, color 0.2s;
     }
-    .proj-link:hover { background: #e0ddd4; color: #007bff; text-decoration: underline; }
+    .proj-link:hover { background: #5eead4; color: #080c18; text-decoration: none; }
 
     .trl-legend {
-      background: #f6f3ea;
-      border: 1px solid #e0ddd4;
+      background: #0c1a2e;
+      border: 1px solid #1a3a5c;
       border-radius: 8px;
       padding: 0.85rem 1.1rem;
       font-size: 0.82rem;
-      color: #555;
+      color: #6ba3c0;
       margin-bottom: 2rem;
       line-height: 1.7;
     }
-    .trl-legend strong { color: #1a1a1a; }
+    .trl-legend strong { color: #5eead4; }
 
     .profile-pic-sm {
       width: 72px;
       border-radius: 50%;
       margin-bottom: 0.6rem;
-      border: 2px solid #e0ddd4;
+      border: 2px solid #1a3a5c;
     }
 
     @media (max-width: 600px) {
@@ -212,7 +216,7 @@
         <img src="/steven_tomlinson.JPG" alt="OG Paka" class="profile-pic-sm">
       </a>
       <h1>Projects</h1>
-      <p class="tagline" style="color:#555;font-size:1rem;margin:0 0 0.5rem 0;">Lockb0x LLC · Active Builds · Open Source</p>
+      <p class="tagline" style="color:#7ec8e3;font-size:1rem;margin:0 0 0.5rem 0;">Lockb0x LLC · Active Builds · Open Source</p>
     </div>
 
     <a class="back-link" href="index.html">← Back to OG Paka</a>
